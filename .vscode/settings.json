@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "unityProjet.slnx"
+    "dotnet.defaultSolution": "unityProjet-main.slnx"
 }

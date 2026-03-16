@@ -10,14 +10,22 @@ public class healthbar : MonoBehaviour
     private Gradient gradient;
 
     [SerializeField]
+    private VoidEventChannel onPlayerTakeDamage;
+
+    [SerializeField]
     private IntVariable playerCurrentLifePoints;
 
     [SerializeField]
     private IntVariable playerMaxLifePoints;
 
-    void Update()
+    private void OnEnable()
     {
-        SetHealth();
+        onPlayerTakeDamage.OnEventRaised += SetHealth;
+    }
+
+    private void OnDisable()
+    {
+        onPlayerTakeDamage.OnEventRaised -= SetHealth;
     }
 
     private void SetHealth()

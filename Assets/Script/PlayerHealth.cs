@@ -8,6 +8,10 @@ public class PlayerHealth : MonoBehaviour
     private IntVariable currentLifePoints;
     [SerializeField]
     private IntVariable maxLifePoints;
+
+    [SerializeField]
+    private VoidEventChannel onTakeDamage;
+
     [SerializeField]
     private TextMeshProUGUI currentLifePointsText;
 
@@ -34,6 +38,7 @@ public class PlayerHealth : MonoBehaviour
         currentLifePoints.CurrentValue - 1, 
         0, 
         maxLifePoints.CurrentValue);
+        onTakeDamage.Raise();
         StartCoroutine(InvulnerableFlash());
     }
 
